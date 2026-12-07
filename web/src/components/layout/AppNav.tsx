@@ -152,52 +152,72 @@ interface NavSection {
     items: NavItem[];
 }
 
-const topItems: NavItem[] = [
-    {
-        title: "Inbox",
-        url: "/app/unibox",
-        icon: InboxIcon,
-        badgeStoreKey: "unseenCount",
-        requires: "inbox",
-        scoped: true,
-        permission: "ACCESS_UNIBOX",
-        permissionLabel: "Use unified inbox",
-    },
-];
-
 const sections: NavSection[] = [
     {
-        id: "email",
-        label: "Email",
+        id: "scout-os",
+        label: "ScoutOS",
         items: [
-            { title: "Accounts", url: "/app/emails", icon: MailIcon, indicator: "accounts", advisorSurface: "emails", permission: "MANAGE_EMAILS", permissionLabel: "Manage mailboxes" },
-            { title: "Campaigns", scoped: true, requires: "subscription", url: "/app/campaigns", icon: MegaphoneIcon, indicator: "campaigns", advisorSurface: "campaigns", permission: "VIEW_CAMPAIGNS", permissionLabel: "View campaigns" },
-            { title: "Contacts", requires: "subscription", url: "/app/contacts", icon: UsersIcon, indicator: "contacts", advisorSurface: "contacts", permission: "VIEW_CONTACTS", permissionLabel: "View contacts" },
             { title: "Lead finder", requires: "subscription", url: "/app/leads", icon: MapPinnedIcon, permission: "VIEW_CONTACTS", permissionLabel: "View contacts" },
+            { title: "Contacts", requires: "subscription", url: "/app/contacts", icon: UsersIcon, indicator: "contacts", advisorSurface: "contacts", permission: "VIEW_CONTACTS", permissionLabel: "View contacts" },
             { title: "Forms", requires: "subscription", url: "/app/forms", icon: ClipboardListIcon, permission: "VIEW_CONTACTS", permissionLabel: "View contacts" },
-            { title: "Analytics", scoped: true, requires: "subscription", url: "/app/analytics", icon: BarChart3Icon, indicator: "analytics", permission: "VIEW_ANALYTICS", permissionLabel: "View analytics" },
-            { title: "Reports", requires: "subscription", url: "/app/reports", icon: FileBarChartIcon, permission: "VIEW_ANALYTICS", permissionLabel: "View analytics" },
-            { title: "Deliverability", requires: "subscription", url: "/app/deliverability", icon: ShieldCheckIcon, advisorSurface: "deliverability", permission: "VIEW_ANALYTICS", permissionLabel: "View analytics" },
-            { title: "Placement tests", requires: "subscription", partnerOpen: true, url: "/app/placement", icon: MailCheckIcon, permission: "VIEW_ANALYTICS", permissionLabel: "View analytics" },
         ],
     },
     {
-        id: "crm",
-        label: "CRM",
+        id: "sequence-os",
+        label: "SequenceOS",
         items: [
-            { title: "Pipelines", crmProvider: true, requires: "subscription", url: "/app/crm/pipelines", icon: GitBranchIcon, indicator: "pipelines", permission: "VIEW_CONTACTS", permissionLabel: "View contacts" },
-            { title: "Deals", crmProvider: true, requires: "subscription", url: "/app/crm/deals", icon: CircleDollarSignIcon, indicator: "deals", permission: "VIEW_CONTACTS", permissionLabel: "View contacts" },
-            { title: "Tasks", crmProvider: true, requires: "subscription", url: "/app/crm/tasks", icon: CheckSquareIcon, indicator: "tasks", permission: "VIEW_CONTACTS", permissionLabel: "View contacts" },
+            { title: "Campaigns", scoped: true, requires: "subscription", url: "/app/campaigns", icon: MegaphoneIcon, indicator: "campaigns", advisorSurface: "campaigns", permission: "VIEW_CAMPAIGNS", permissionLabel: "View campaigns" },
+            { title: "Templates", requires: "subscription", url: "/app/templates", icon: FileTextIcon, indicator: "templates" },
+        ],
+    },
+    {
+        id: "triage-os",
+        label: "TriageOS",
+        items: [
+            { title: "Inbox", url: "/app/unibox", icon: InboxIcon, badgeStoreKey: "unseenCount", requires: "inbox", scoped: true, permission: "ACCESS_UNIBOX", permissionLabel: "Use unified inbox" },
+        ],
+    },
+    {
+        id: "infra-os",
+        label: "InfraOS",
+        items: [
+            { title: "Accounts", url: "/app/emails", icon: MailIcon, indicator: "accounts", advisorSurface: "emails", permission: "MANAGE_EMAILS", permissionLabel: "Manage mailboxes" },
+            { title: "Sending domains", url: "/app/emails/domains", icon: ShieldCheckIcon, permission: "MANAGE_EMAILS", permissionLabel: "Manage mailboxes" },
+            { title: "Deliverability", requires: "subscription", url: "/app/deliverability", icon: ShieldCheckIcon, advisorSurface: "deliverability", permission: "VIEW_ANALYTICS", permissionLabel: "View analytics" },
+            { title: "Placement tests", requires: "subscription", partnerOpen: true, url: "/app/placement", icon: MailCheckIcon, permission: "VIEW_ANALYTICS", permissionLabel: "View analytics" },
+            { title: "Suppression list", requires: "subscription", url: "/app/contacts/suppressions", icon: LockIcon, permission: "VIEW_CONTACTS", permissionLabel: "View contacts" },
+        ],
+    },
+    {
+        id: "call-os",
+        label: "CallOS",
+        items: [
             { title: "Meetings", crmProvider: true, requires: "subscription", url: "/app/crm/meetings", icon: CalendarClockIcon, indicator: "meetings", permission: "VIEW_CONTACTS", permissionLabel: "View contacts" },
         ],
     },
     {
-        id: "resources",
-        label: "Resources",
+        id: "insight-os",
+        label: "InsightOS",
         items: [
-            { title: "Templates", requires: "subscription", url: "/app/templates", icon: FileTextIcon, indicator: "templates" },
-            { title: "Integrations", requires: "subscription", url: "/app/integrations", icon: CableIcon, indicator: "integrations", permission: "USE_INTEGRATIONS", permissionLabel: "Use integrations" },
+            { title: "Analytics", scoped: true, requires: "subscription", url: "/app/analytics", icon: BarChart3Icon, indicator: "analytics", permission: "VIEW_ANALYTICS", permissionLabel: "View analytics" },
+            { title: "Reports", requires: "subscription", url: "/app/reports", icon: FileBarChartIcon, permission: "VIEW_ANALYTICS", permissionLabel: "View analytics" },
+        ],
+    },
+    {
+        id: "close-os",
+        label: "CloseOS",
+        items: [
+            { title: "Pipelines", crmProvider: true, requires: "subscription", url: "/app/crm/pipelines", icon: GitBranchIcon, indicator: "pipelines", permission: "VIEW_CONTACTS", permissionLabel: "View contacts" },
+            { title: "Deals", crmProvider: true, requires: "subscription", url: "/app/crm/deals", icon: CircleDollarSignIcon, indicator: "deals", permission: "VIEW_CONTACTS", permissionLabel: "View contacts" },
+            { title: "Tasks", crmProvider: true, requires: "subscription", url: "/app/crm/tasks", icon: CheckSquareIcon, indicator: "tasks", permission: "VIEW_CONTACTS", permissionLabel: "View contacts" },
+        ],
+    },
+    {
+        id: "orchestrator",
+        label: "Orchestrator",
+        items: [
             { title: "Automations", requires: "subscription", url: "/app/automations", icon: ZapIcon, permission: "USE_INTEGRATIONS", permissionLabel: "Use integrations" },
+            { title: "Integrations", requires: "subscription", url: "/app/integrations", icon: CableIcon, indicator: "integrations", permission: "USE_INTEGRATIONS", permissionLabel: "Use integrations" },
             { title: "API Keys", requires: "subscription", partnerOpen: true, url: "/app/api-keys", icon: KeyIcon, indicator: "apikeys", permission: "MANAGE_API_KEYS", permissionLabel: "Manage API keys" },
             { title: "Audit log", requires: "subscription", url: "/app/audit", icon: ListChecksIcon, rolesAllowed: "manage" },
         ],
@@ -1366,16 +1386,11 @@ export function AppNav({ open = false, onClose }: { open?: boolean; onClose?: ()
             {/* Collapsed, pt-1 leaves room for the unread badge that sits
                 above the first row's corner, which the scroller would clip. */}
             <nav className={cn("flex-1 overflow-y-auto overflow-x-hidden pb-3 transition-[padding] duration-200 ease-out", iconOnly && "pt-1")}>
-                <div className="space-y-px">
-                    {topItems.map((it) => (
-                        <NavRow key={it.url + it.title} item={it} collapsed={iconOnly} />
-                    ))}
-                </div>
                 {sections.map((s, i) => (
                     <Section
                         key={s.id}
                         section={s}
-                        first={i === 0 && topItems.length === 0}
+                        first={i === 0}
                         collapsed={iconOnly}
                     />
                 ))}
